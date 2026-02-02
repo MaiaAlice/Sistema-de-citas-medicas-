@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Citas Médicas</title>
+</head>
+<body>
+
+<h2>Nueva Cita</h2>
+<link rel="stylesheet" href="/static/style.css">
+<form method="POST" action="/nueva_cita">
+    <input type="text" name="paciente_nombre" placeholder="Nombre del paciente" required>
+    <input type="text" name="paciente_cedula" placeholder="Cédula" required>
+
+    <input type="text" name="doctor_nombre" placeholder="Nombre del doctor" required>
+    <input type="text" name="doctor_especialidad" placeholder="Especialidad" required>
+
+    <input type="date" name="fecha" required>
+    <input type="time" name="hora" required>
+
+    <button type="submit">Agendar</button>
+</form>
+
+<hr>
+
+<h2>Citas Agendadas</h2>
+
+<table border="1">
+<tr>
+    <th>Paciente</th>
+    <th>Cédula</th>
+    <th>Doctor</th>
+    <th>Especialidad</th>
+    <th>Fecha</th>
+    <th>Hora</th>
+    <th>Acciones</th>
+</tr>
+
+{% for c in citas %}
+<tr>
+    <td>{{ c.paciente_nombre }}</td>
+    <td>{{ c.paciente_cedula }}</td>
+    <td>{{ c.doctor_nombre }}</td>
+    <td>{{ c.doctor_especialidad }}</td>
+    <td>{{ c.fecha }}</td>
+    <td>{{ c.hora }}</td>
+    <td>
+        <a href="/editar/{{ c.id }}">✏️ Editar</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

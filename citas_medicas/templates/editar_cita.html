@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cita</title>
+</head>
+<body>
+
+<h2>Editar Cita</h2>
+<link rel="stylesheet" href="/static/style.css">
+<form method="POST" action="/actualizar/{{ cita.id }}">
+    <input type="text" name="paciente_nombre" value="{{ cita.paciente_nombre }}" required>
+    <input type="text" name="paciente_cedula" value="{{ cita.paciente_cedula }}" required>
+
+    <input type="text" name="doctor_nombre" value="{{ cita.doctor_nombre }}" required>
+    <input type="text" name="doctor_especialidad" value="{{ cita.doctor_especialidad }}" required>
+
+    <input type="date" name="fecha" value="{{ cita.fecha }}" required>
+    <input type="time" name="hora" value="{{ cita.hora }}" required>
+
+    <button type="submit">Guardar cambios</button>
+</form>
+
+<a href="/">⬅ Volver</a>
+
+</body>
+</html>

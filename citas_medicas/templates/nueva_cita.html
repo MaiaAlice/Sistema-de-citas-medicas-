@@ -1,0 +1,28 @@
+<form method="POST">
+  <link rel="stylesheet" href="/static/style.css">
+  <label>Paciente</label>
+  <select name="paciente_id" required>
+    {% for p in pacientes %}
+      <option value="{{ p.id }}">
+        {{ p.nombre }} - {{ p.cedula }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Doctor</label>
+  <select name="doctor_id" required>
+    {% for d in doctores %}
+      <option value="{{ d.id }}">
+        {{ d.nombre }} ({{ d.especialidad }})
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Fecha</label>
+  <input type="date" name="fecha" required>
+
+  <label>Hora</label>
+  <input type="time" name="hora" required>
+
+  <button type="submit">Guardar Cita</button>
+</form>

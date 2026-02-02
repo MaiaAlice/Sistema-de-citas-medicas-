@@ -1,0 +1,240 @@
+/* =========================
+   VARIABLES DE COLOR
+   ========================= */
+:root {
+  --deep-sea: #0C3846;
+  --arctic: #2A7387;
+  --cerulean: #5EB0C8;
+  --icy: #9FD3E3;
+  --frost: #E4F4F8;
+
+  --text-dark: #0c2b36;
+  --text-light: #ffffff;
+}
+
+/* =========================
+   RESET BÁSICO
+   ========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   BODY
+   ========================= */
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--frost), var(--icy));
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+header {
+  background: var(--deep-sea);
+  color: var(--text-light);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.3rem;
+}
+
+header button {
+  background: var(--cerulean);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   CONTENEDOR GENERAL
+   ========================= */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+/* =========================
+   TARJETAS
+   ========================= */
+.card {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+/* =========================
+   FORMULARIOS
+   ========================= */
+form label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #cfdde3;
+  background: white;
+  font-size: 0.95rem;
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: var(--cerulean);
+  box-shadow: 0 0 0 2px rgba(94,176,200,0.3);
+}
+
+/* =========================
+   BOTONES
+   ========================= */
+button,
+.btn {
+  background: linear-gradient(135deg, var(--arctic), var(--deep-sea));
+  color: white;
+  border: none;
+  padding: 12px;
+  margin-top: 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   TABLAS
+   ========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table thead {
+  background: var(--arctic);
+  color: white;
+}
+
+table th,
+table td {
+  padding: 12px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+table tbody tr {
+  background: rgba(255,255,255,0.85);
+}
+
+table tbody tr:nth-child(even) {
+  background: rgba(159,211,227,0.35);
+}
+
+table a {
+  color: var(--deep-sea);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =========================
+   BADGES / TAGS
+   ========================= */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  background: var(--cerulean);
+  color: white;
+}
+
+/* =========================
+   MODO OSCURO 🌙
+   ========================= */
+body.dark {
+  background: linear-gradient(135deg, #061a21, #0c2b36);
+  color: var(--frost);
+}
+
+body.dark header {
+  background: #061a21;
+}
+
+body.dark .card {
+  background: rgba(12,56,70,0.85);
+  color: var(--frost);
+}
+
+body.dark input,
+body.dark select {
+  background: #0c2b36;
+  color: var(--frost);
+  border-color: #1f5566;
+}
+
+body.dark table tbody tr {
+  background: rgba(12,56,70,0.7);
+}
+
+body.dark table tbody tr:nth-child(even) {
+  background: rgba(42,115,135,0.5);
+}
+
+/* =========================
+   RESPONSIVE 📱
+   ========================= */
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  table thead {
+    display: none;
+  }
+
+  table tr {
+    display: block;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+
+  table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+  }
+}
